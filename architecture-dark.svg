@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="FinPolicy Architecture Diagram">
+  <defs>
+    <pattern id="dot-grid-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#FFFFFF" opacity="0.09" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="359" rx="12" fill="#0F1110" stroke="#232724" stroke-width="1" />
+  <rect x="1" y="1" width="958" height="358" rx="11" fill="url(#dot-grid-dark)" />
+
+  <!-- Connector: AI Agent -> FinPolicy Gateway -->
+  <g fill="none" stroke="#3E4440" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="227" y1="180" x2="293" y2="180" />
+    <path d="M 288 175.5 L 294 180 L 288 184.5" />
+  </g>
+  <text x="261" y="170" text-anchor="middle" fill="#727974" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.04em">MCP / REST</text>
+
+  <!-- Connectors: FinPolicy Gateway -> Outcomes -->
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top branch (200 OK) -->
+    <path d="M 571 180 C 606 180, 604 86, 639 86" stroke="#3E4440" />
+    <path d="M 634 81.5 L 640 86 L 634 90.5" stroke="#34D399" />
+    <!-- Middle branch (202 HOLD) -->
+    <line x1="571" y1="180" x2="639" y2="180" stroke="#3E4440" />
+    <path d="M 634 175.5 L 640 180 L 634 184.5" stroke="#F5B756" />
+    <!-- Bottom branch (403 / 503) -->
+    <path d="M 571 180 C 606 180, 604 274, 639 274" stroke="#3E4440" />
+    <path d="M 634 269.5 L 640 274 L 634 278.5" stroke="#F87171" />
+  </g>
+
+  <!-- Column 1: AI Agent -->
+  <g>
+    <rect x="36" y="112" width="188" height="136" rx="10" fill="#171A18" stroke="#2A2F2C" stroke-width="1" />
+    <text x="54" y="138" fill="#727974" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em">CLIENT</text>
+    <text x="54" y="164" fill="#F2F4F2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600">AI Agent</text>
+    <text x="54" y="185" fill="#9DA39F" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">MCP Client / SDK</text>
+    <rect x="54" y="203" width="136" height="26" rx="6" fill="#1F2421" stroke="#2E3430" stroke-width="1" />
+    <text x="122" y="220" text-anchor="middle" fill="#C9D0CB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Bearer · Ed25519</text>
+    <circle cx="224" cy="180" r="3" fill="#727974" />
+  </g>
+
+  <!-- Column 2: FinPolicy Gateway -->
+  <g>
+    <rect x="298" y="56" width="270" height="248" rx="10" fill="#171A18" stroke="#00AB84" stroke-opacity="0.55" stroke-width="1" />
+
+    <!-- Simplified FinPolicy Logo Mark (from public/logo.svg) -->
+    <g transform="translate(316, 72)">
+      <rect x="0" y="0" width="28" height="28" rx="6" fill="#0E0E0E" stroke="#2A2F2C" stroke-width="1" />
+      <rect x="7.4" y="8.3" width="13.1" height="2.4" rx="1.2" fill="#FFFFFF" />
+      <rect x="7.4" y="12.8" width="9.6" height="2.4" rx="1.2" fill="#FFFFFF" />
+      <rect x="7.4" y="17.3" width="3.7" height="2.0" rx="1.0" fill="#8F8F93" />
+      <circle cx="18.2" cy="18.3" r="1.75" fill="#00AB84" />
+    </g>
+
+    <text x="354" y="91" fill="#F2F4F2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600">FinPolicy Gateway</text>
+    <line x1="316" y1="114" x2="550" y2="114" stroke="#262B28" stroke-width="1" />
+
+    <!-- Row 1 -->
+    <rect x="316" y="128" width="234" height="44" rx="7" fill="#121513" stroke="#262B28" stroke-width="1" />
+    <text x="330" y="154" fill="#00AB84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">01</text>
+    <text x="354" y="154.5" fill="#E6EAE7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Signature &amp; Rate Limit</text>
+
+    <!-- Row 2 -->
+    <rect x="316" y="184" width="234" height="44" rx="7" fill="#121513" stroke="#262B28" stroke-width="1" />
+    <text x="330" y="210" fill="#00AB84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">02</text>
+    <text x="354" y="210.5" fill="#E6EAE7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Per-Tx &amp; 24h Ledger Lock</text>
+
+    <!-- Row 3 -->
+    <rect x="316" y="240" width="234" height="44" rx="7" fill="#121513" stroke="#262B28" stroke-width="1" />
+    <text x="330" y="266" fill="#00AB84" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">03</text>
+    <text x="354" y="266.5" fill="#E6EAE7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">Fail-Closed Policy Engine</text>
+
+    <circle cx="568" cy="180" r="3" fill="#00AB84" />
+  </g>
+
+  <!-- Column 3: Outcomes -->
+  <!-- Outcome 1: 200 OK -->
+  <g>
+    <rect x="644" y="48" width="280" height="76" rx="10" fill="#171A18" stroke="#1E4D3B" stroke-width="1" />
+    <rect x="660" y="61" width="58" height="22" rx="5" fill="#0F261E" stroke="#1E4D3B" stroke-width="1" />
+    <text x="689" y="75.5" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">200 OK</text>
+    <text x="728" y="76.5" fill="#F2F4F2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Approved</text>
+    <text x="660" y="104" fill="#9DA39F" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Committed or Dry-Run</text>
+  </g>
+
+  <!-- Outcome 2: 202 HOLD -->
+  <g>
+    <rect x="644" y="142" width="280" height="76" rx="10" fill="#171A18" stroke="#573B16" stroke-width="1" />
+    <rect x="660" y="155" width="72" height="22" rx="5" fill="#261B0D" stroke="#573B16" stroke-width="1" />
+    <text x="696" y="169.5" text-anchor="middle" fill="#F5B756" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">202 HOLD</text>
+    <text x="742" y="170.5" fill="#F2F4F2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Slack HITL Approval</text>
+    <text x="660" y="198" fill="#9DA39F" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Signed HMAC-SHA256 callback</text>
+  </g>
+
+  <!-- Outcome 3: 403 / 503 -->
+  <g>
+    <rect x="644" y="236" width="280" height="76" rx="10" fill="#171A18" stroke="#5C2429" stroke-width="1" />
+    <rect x="660" y="249" width="78" height="22" rx="5" fill="#291315" stroke="#5C2429" stroke-width="1" />
+    <text x="699" y="263.5" text-anchor="middle" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">403 / 503</text>
+    <text x="748" y="264.5" fill="#F2F4F2" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600">Fail-Closed Deny</text>
+    <text x="660" y="292" fill="#9DA39F" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Limit exceeded or system fault</text>
+  </g>
+</svg>
