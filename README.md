@@ -154,4 +154,4 @@ FinPolicy is engineered for financial infrastructure workloads, not prototype de
 - [ ] Self-serve multi-tenant onboarding
 - [ ] Custom webhook policy engines & multi-approver quorum rules
 
-Building production AI agents that handle payments or need a dedicated self-hosted deployment? Visit [finpolicy.cloud](https://finpolicy.cloud), open an [Issue](https://github.com/YOUR_ORG/finpolicy-mcp/issues), or reach out at **contact@finpolicy.cloud**.
+Building production AI agents that handle payments or need a dedicated self-hosted deployment? Visit [finpolicy.cloud](https://finpolicy.cloud), open an [Issue](https://github.com/YOUR_ORG/finpolicy-mcp/issues), or reach out at **sebastian@finpolicy.cloud**.
