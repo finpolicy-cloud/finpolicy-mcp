@@ -51,29 +51,14 @@ Every payment intent is evaluated against hard per-transaction and rolling 24-ho
 
 ## How It Works
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Agent as AI Agent (MCP Client)
-    participant Proxy as FinPolicy Gateway
-    participant Ledger as Policy & Ledger DB
-    participant Slack as Slack Channel (HITL)
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
+    <img alt="FinPolicy Fail-Closed Architecture" src="./assets/architecture-dark.svg" width="100%" />
+  </picture>
+</div>
 
-    Agent->>Proxy: Financial action request (Bearer / Ed25519)
-    Proxy->>Ledger: Validate key, rate limit & 24h budget lock
-    alt Within auto-approve limit
-        Ledger-->>Proxy: COMMITTED (or DRY_RUN)
-        Proxy-->>Agent: 200 OK — Approved
-    else Exceeds threshold (Policy Hold)
-        Ledger-->>Proxy: PENDING_APPROVAL
-        Proxy->>Slack: Send interactive Approve / Reject card
-        Proxy-->>Agent: 202 Accepted — Waiting for human approval
-        Slack->>Proxy: Signed HMAC-SHA256 approval callback
-        Proxy->>Ledger: Finalize hold & write audit log
-    else Limit exceeded or system fault
-        Proxy-->>Agent: 403 / 503 — Denied (Fail-Closed)
-    end
-```
 
 ---
 
