@@ -21,7 +21,6 @@
   <a href="#quick-start">Quick Start</a> •
   <a href="#how-it-works">How It Works</a> •
   <a href="#security-guarantees">Security</a> •
-  <a href="https://app.finpolicy.cloud">Console</a>
 </p>
 
 </div>
@@ -36,7 +35,7 @@ Every payment intent is evaluated against hard per-transaction and rolling 24-ho
 <div align="center">
   <img src="./demo.gif" alt="FinPolicy Slack Policy Hold Demo" width="800" />
 </div>
--->
+-->mcp, mcp-server, ai-agents, fintech, security, slack, human-in-the-loop
 
 ## Why FinPolicy
 
