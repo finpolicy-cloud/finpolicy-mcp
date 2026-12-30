@@ -53,9 +53,9 @@ Every payment intent is evaluated against hard per-transaction and rolling 24-ho
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
-    <img alt="FinPolicy Fail-Closed Architecture" src="./assets/architecture-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./architecture-light.svg" />
+    <img alt="FinPolicy Fail-Closed Architecture" src="./architecture-dark.svg" width="100%" />
   </picture>
 </div>
 
